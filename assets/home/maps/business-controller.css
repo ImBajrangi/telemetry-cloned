@@ -1,0 +1,341 @@
+/* From use-case-maps/control-v5 by source/port_map.py. */
+/* The example maps, in the look of the Hastko case study. One rem is ten units, so the whole map scales
+   with the height of the screen (sideways) or with its width (on phones).
+   Everything on a card has one size of text: --text. Tabs, labels, buttons and charts too. Only the
+   titles on the canvas are larger: --big for the first and last one, --title for the others.
+   Weight and grey do the rest. */
+:host{--ink:#0a0a0a;--soft:#767676;--go:var(--inch-worm);--canvas:#f7f7f7;--rest:#e4e4e4;--past:var(--chart-before);
+  --big:calc(2.6*var(--u));--title:calc(1.4*var(--u));--text:max(10px,calc(1.08*var(--u)));
+  --ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+:host{display:block;--u:clamp(7.8px,calc(100vh/82),12.5px);--u:clamp(7.8px,calc(100svh/82),12.5px);}
+#map{font-size:var(--u);background:var(--canvas)}
+.stage{color:var(--ink);font:400 var(--text)/1.55 var(--font);letter-spacing:-.01em;text-align:left;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-size:inherit;font-weight:400;list-style:none}
+b{font-weight:400}
+em,i{font-style:normal}
+small{font-size:inherit}
+svg{display:block}
+
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.dots{position:absolute;inset:calc(-2*var(--u)) calc(-2*var(--u));background:radial-gradient(circle,#fff 1.25px,transparent 1.7px) 0 0/calc(1.965*var(--u)) calc(1.965*var(--u));will-change:transform}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.world{position:absolute;left:0;top:0;height:calc(82*var(--u));transform-origin:0 0;will-change:transform}
+.at{position:absolute;left:calc(var(--x)*calc(.1*var(--u)));top:calc(var(--y)*calc(.1*var(--u)));width:calc(var(--w)*calc(.1*var(--u)))}
+
+
+/* Text on the canvas */
+.intro,.end p,.end small{color:var(--soft)}
+.intro h1,.end h2{color:var(--ink);font-size:var(--big);font-weight:700;line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.intro h1{margin:calc(1*var(--u)) 0 calc(1.4*var(--u))}
+.intro .text{max-width:calc(32*var(--u));text-wrap:pretty}
+.intro .hint{display:flex;align-items:center;gap:calc(.8*var(--u));margin-top:calc(2.4*var(--u));color:var(--ink)}
+.hint svg{width:calc(1.1*var(--u));height:calc(1.1*var(--u));fill:none;stroke:currentColor;stroke-width:1.2}
+.say,.over{font-size:var(--title);font-weight:700;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+
+/* Cards: white, one level, no boxes inside */
+.node{border-radius:calc(1.2*var(--u));background:#fff;box-shadow:0 calc(.1*var(--u)) calc(.3*var(--u)) rgba(0,0,0,.05);z-index:1}
+.node>h3{display:flex;align-items:center;gap:calc(.8*var(--u));height:calc(3.6*var(--u));padding:0 calc(1.8*var(--u));font-weight:500;white-space:nowrap}
+.glyph{flex:none;width:calc(1.15*var(--u));height:calc(1.15*var(--u));fill:none;stroke:currentColor;stroke-width:1.4;overflow:visible}
+.glyph.solid{width:calc(1.2*var(--u));height:calc(1.2*var(--u));fill:currentColor;stroke-width:24}
+.panel{padding:calc(.2*var(--u)) calc(1.8*var(--u)) calc(1.6*var(--u))}
+.panel:not(:last-of-type){padding-bottom:calc(1*var(--u))}
+.fact{display:flex;justify-content:space-between;gap:calc(1*var(--u));color:var(--soft);line-height:calc(2.5*var(--u));white-space:nowrap}
+.fact>:last-child,.fact.sum{color:var(--ink)}
+.sum{font-weight:500}
+.muted{color:var(--soft)}
+.big{font-weight:500}
+
+/* Wire ends */
+.port{position:absolute;z-index:4;width:calc(.7*var(--u));height:calc(.7*var(--u));margin:calc(-.35*var(--u)) 0 0 calc(-.35*var(--u));border:1px solid #111;border-radius:50%;background:#fff}
+.port.go{border-color:var(--go)}
+.pillow{position:absolute;z-index:4;translate:-50% -50%;padding:0 calc(.8*var(--u));background:var(--canvas);color:var(--soft);line-height:calc(2*var(--u));white-space:nowrap}
+
+/* The middle: Telemyr itself, always black with white text */
+.node[data-node=tel]{background:#000;color:#fff}
+[data-node=tel] .fact{color:#a6a6a6}
+[data-node=tel] .fact>:last-child,[data-node=tel] .fact b{color:#fff}
+.core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));height:calc(19*var(--u));margin:0 calc(.6*var(--u)) calc(.8*var(--u));border-radius:calc(.8*var(--u));background:#000;color:#fff;text-align:center}
+.core .mark{width:calc(4*var(--u));height:calc(4*var(--u));fill:currentColor;overflow:visible}
+.core b{display:block;color:#9a9a9a}
+
+/* A source per line: its name, a small picture, its value */
+.row{display:grid;grid-template-columns:1fr calc(5.2*var(--u)) calc(5.8*var(--u));align-items:center;gap:calc(1.2*var(--u));min-height:calc(2.9*var(--u));padding-block:0;color:var(--soft);line-height:1.3}
+.row:not(:last-of-type){padding-bottom:0}
+.row>:last-child{color:var(--ink);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.node>.row:last-child{margin-bottom:calc(1.3*var(--u))}
+
+/* Thin lines for amounts, weeks and stages */
+.bar,.left,.segs i{display:block;height:2px;background:linear-gradient(var(--chart) 0 0) 0/var(--v,100%) 100% no-repeat var(--chart-rest)}
+.mini{width:100%;height:calc(1.3*var(--u));overflow:visible;fill:none;stroke:var(--chart);stroke-width:1.2px;stroke-linejoin:round;stroke-linecap:round}
+.cols{display:flex;align-items:flex-end;justify-content:space-between;height:calc(1.4*var(--u))}
+.cols i{width:2px;height:var(--v);background:var(--chart)}
+.cols .dim,.past i{background:var(--past)}
+.past{height:calc(3*var(--u));margin:calc(.6*var(--u)) 0 calc(.5*var(--u))}
+.past .now{background:var(--chart)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:1px}
+.days i{height:2px;background:var(--chart-rest)}.days .on{background:var(--chart)}
+.split{display:flex;gap:2px;margin:calc(.6*var(--u)) 0}
+.split i{height:2px;background:var(--chart)}
+.split i+i{background:var(--past)}.split i+i+i{background:var(--chart-rest)}
+.list li{display:grid;grid-template-columns:1fr calc(6.4*var(--u)) calc(var(--room)*1.08);align-items:center;gap:calc(1.2*var(--u));color:var(--soft);line-height:calc(2.5*var(--u));white-space:nowrap}
+.list li>:last-child{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.clean li{display:flex;justify-content:space-between;gap:calc(1*var(--u));line-height:calc(2.5*var(--u));white-space:nowrap}
+.clean s{color:#9a9a9a}
+.stages,.segs{display:grid;grid-template-columns:var(--cols,repeat(5,1fr));gap:calc(.3*var(--u))}
+.stages{color:var(--soft);white-space:nowrap}
+.job{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:calc(.8*var(--u));margin-top:calc(.9*var(--u));color:var(--soft);white-space:nowrap}
+.job:first-child{margin-top:calc(.2*var(--u))}
+.job>:first-child,.job>:nth-child(3){color:var(--ink)}
+.job>:nth-child(2):not(:nth-last-child(2)){flex:1}
+.job>:nth-child(2):nth-last-child(2){color:var(--ink)}
+.job .late{font-weight:500}
+.segs{flex:0 0 100%;margin-top:calc(.5*var(--u))}
+.job+.fact{margin-top:calc(.8*var(--u))}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.6*var(--u));color:var(--soft)}
+.funnel p{display:flex;flex-direction:column;line-height:calc(1.7*var(--u));white-space:nowrap}
+.funnel i{height:2px;margin-bottom:calc(.8*var(--u));background:linear-gradient(var(--chart) 0 0) 0/var(--v) 100% no-repeat var(--chart-rest)}
+.funnel b{color:var(--ink)}
+
+/* Actual against budget: the line is the actual, the small mark is the budget */
+.vs{position:relative;flex:0 0 100%;height:2px;margin-top:calc(.5*var(--u));background:linear-gradient(var(--chart) 0 0) 0/var(--v) 100% no-repeat var(--chart-rest)}
+.vs::after{content:"";position:absolute;left:var(--b);top:calc(-.3*var(--u));width:1px;height:calc(calc(.6*var(--u)) + 2px);background:var(--chart-other)}
+.key{display:flex;gap:calc(1.8*var(--u));color:var(--soft);line-height:calc(2.2*var(--u));white-space:nowrap}
+.key span::before{content:"";display:inline-block;width:calc(1.2*var(--u));height:2px;margin-right:calc(.7*var(--u));vertical-align:.32em;background:var(--c,var(--chart))}
+.key.budget span+span::before{background:var(--chart-other);width:1px;height:calc(.8*var(--u));vertical-align:-.05em}
+.key+.job{margin-top:calc(.4*var(--u))}
+/* From revenue to profit: every line starts where the one before it ends */
+.fall p{display:grid;grid-template-columns:calc(6*var(--u)) 1fr calc(5*var(--u));align-items:center;gap:calc(1.2*var(--u));color:var(--soft);line-height:calc(2.5*var(--u))}
+.fall span{order:1;position:relative;height:2px;background:var(--chart-rest)}
+.fall i{position:absolute;inset:0 auto 0 var(--l);width:var(--h);background:var(--chart)}
+.fall .less i{background:var(--past)}
+.fall b{order:2;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* The windows */
+.reads{display:flex;flex-wrap:wrap;gap:0 calc(.4*var(--u));padding:0 calc(1.8*var(--u)) calc(1.4*var(--u));color:var(--soft)}
+.reads span{transition:color .3s}
+.reads span:not(:last-child)::after{content:","}
+.play .reads span{color:#b5b5b5}.play .reads span.got{color:var(--soft)}
+.play [data-s]{opacity:0;transform:translateY(calc(.6*var(--u)))}
+.play [data-s].on{opacity:1;transform:none;transition:opacity .45s,transform .6s var(--ease)}
+.play .w{opacity:0}.play .w.on{opacity:1;transition:opacity .2s}
+.after{display:revert}.before{display:none}
+.play:not(.done) .after{display:none}.play:not(.done) .before{display:revert}
+.btn{display:inline-block;width:fit-content;padding:0 calc(1.1*var(--u));border-radius:calc(9*var(--u));background:#f1f1f1;line-height:calc(2.3*var(--u));white-space:nowrap;transition:scale .15s,background-color .3s}
+.btn.line{padding-inline:0 calc(.5*var(--u));background:none;color:var(--soft)}
+.ok{background:var(--inch-worm-50)}
+.play:not(.done) .ok{background:#f1f1f1}
+.press{scale:.95}
+.cursor{position:absolute;z-index:8;left:0;top:0;width:calc(1.9*var(--u));height:calc(1.9*var(--u));opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .3s,scale .15s;filter:drop-shadow(0 calc(.1*var(--u)) calc(.2*var(--u)) rgba(0,0,0,.25))}
+.cursor.on{opacity:1}.cursor.tap{scale:.85}
+.cursor path{fill:#111;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.talk{display:flex;flex-direction:column;gap:calc(1.2*var(--u));text-wrap:pretty}
+.btns{display:flex;gap:calc(.6*var(--u));margin-top:calc(1*var(--u))}
+.me{width:fit-content;max-width:90%;margin:0 0 calc(1.2*var(--u)) auto;padding:calc(.5*var(--u)) calc(1.1*var(--u));border-radius:calc(1.2*var(--u));background:#f1f1f1;text-wrap:pretty}
+.send-row{display:flex;align-items:center;justify-content:space-between;padding:0 calc(1.8*var(--u)) calc(1.8*var(--u))}
+.tabs{display:flex;gap:calc(1.6*var(--u));margin-bottom:calc(1*var(--u));color:var(--soft);white-space:nowrap}
+.tabs .t2,.play:not(.done) .tabs .t1{color:var(--ink);font-weight:500}
+.play:not(.done) .tabs .t2{color:inherit;font-weight:400}
+
+/* The first window: what the agent sees, and what it suggests */
+.sop{display:grid;grid-template-columns:1.2fr 1fr}
+.sop .panel{padding-bottom:calc(1.8*var(--u))}
+.sop .panel+.panel{padding-left:calc(.6*var(--u))}
+.weeks{position:relative;display:grid;grid-template-columns:repeat(8,1fr);height:calc(15*var(--u));margin:calc(1.2*var(--u)) 0 calc(.4*var(--u))}
+.weeks>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.weeks i{width:2px;height:calc(var(--v)*.82);background:var(--chart)}
+.weeks i.buy{height:calc(var(--b)*.82);margin-bottom:2px;background:var(--go);transition:height .9s var(--ease) calc(var(--i)*70ms)}
+.play:not(.done) .weeks i.buy{height:0;margin:0}
+.weeks small{height:calc(2.2*var(--u));color:var(--soft);line-height:calc(2.6*var(--u))}
+.weeks em{position:absolute;bottom:calc(2.6*var(--u));font-weight:500}
+.foot{color:var(--soft);text-align:center}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.4*var(--u));align-content:start}
+.board>div>p{margin-bottom:calc(.6*var(--u));color:var(--soft)}
+.deal{line-height:1.4}
+.deal small{display:block;color:var(--soft)}
+.board .deal{padding:calc(.6*var(--u)) calc(.4*var(--u)) calc(.6*var(--u)) 0}
+.deal.hot{margin:calc(.2*var(--u)) 0;padding:calc(.7*var(--u)) calc(.8*var(--u));border-radius:calc(.8*var(--u));background:#f1f1f1}
+.board .deal.hot{margin:0 calc(.2*var(--u)) calc(.4*var(--u)) calc(-.8*var(--u))}
+.deal.after{background:var(--inch-worm-50);animation:land .7s var(--ease)}
+@keyframes land{from{opacity:0;transform:translateX(calc(-3*var(--u)))}}
+.desk .deal{margin-top:calc(1.1*var(--u))}
+.desk .deal.hot{margin:calc(.8*var(--u)) calc(-.9*var(--u)) calc(-.2*var(--u));padding:calc(.7*var(--u)) calc(.9*var(--u))}
+.desk b{display:block;font-weight:500}
+.gaps ul{margin:calc(.6*var(--u)) 0}
+.gaps li{display:grid;grid-template-columns:calc(7.6*var(--u)) 1fr calc(3.8*var(--u));align-items:center;gap:calc(1*var(--u));color:var(--soft);line-height:calc(2.6*var(--u))}
+.gaps li>:last-child{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.gaps i{position:relative;height:calc(1.4*var(--u));background:linear-gradient(var(--past) 0 0) 60%/1px 100% no-repeat}
+.gaps i::before{content:"";position:absolute;top:calc(50% - 1px);left:var(--l);width:var(--w);height:2px;background:var(--chart)}
+.defs li{margin-top:calc(1.1*var(--u));line-height:1.6}
+.defs p{display:flex;justify-content:space-between}
+.defs i{display:block;width:var(--b);height:2px;margin-top:calc(.7*var(--u));background:var(--go);transition:width .9s var(--ease) calc(var(--i)*90ms),background-color .5s}
+.play:not(.done) .defs i{width:var(--a);background:var(--chart)}
+
+/* Reports, charts and the month ahead */
+.table{display:grid;grid-template-columns:1fr auto auto auto;line-height:calc(2.4*var(--u));white-space:nowrap;font-variant-numeric:tabular-nums}
+.table>:nth-child(-n+4){color:var(--soft)}
+.table>:nth-child(4n+1):not(.sum){color:var(--soft)}
+.table>:not(:nth-child(4n+1)){padding-left:calc(1.6*var(--u));text-align:right}
+.months ol{display:grid;grid-template-columns:repeat(12,1fr);height:calc(12*var(--u));margin-top:calc(1.4*var(--u));color:var(--soft);line-height:calc(2.4*var(--u));text-align:center}
+.months li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.months i{width:2px;height:calc(var(--b)*.8);background:var(--past);transition:height .9s var(--ease) calc(var(--i)*35ms)}
+.months li:last-child{color:var(--ink)}.months li:last-child i{background:var(--chart)}
+.play:not(.done) .months i{height:calc(var(--a)*.8)}
+.tiles{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;color:var(--soft);white-space:nowrap}
+.tiles b{display:block;color:var(--ink);font-weight:500}
+.ahead ul{margin-top:calc(.4*var(--u))}
+.ahead li{padding:calc(.4*var(--u)) 0 calc(.5*var(--u))}
+.ahead li p{display:flex;justify-content:space-between;color:var(--soft);line-height:calc(2*var(--u))}
+.ahead li p>:last-child{color:var(--ink)}
+.bar2{display:flex;gap:2px;margin-top:calc(.2*var(--u))}
+.bar2 i{width:var(--n);height:2px;background:var(--chart)}
+.bar2 i+i{width:var(--b);background:var(--go);transition:width .9s var(--ease)}
+.play:not(.done) .bar2 i+i{width:var(--a)}
+
+/* WhatsApp, as on a phone: the bar with the name, the chat on its beige wall, the line to write on.
+   The drawings on the wall are our own. */
+.wa{margin:0 calc(.6*var(--u)) calc(.6*var(--u));border-radius:calc(.8*var(--u));overflow:hidden;background:#efeae2}
+.who,.write{display:flex;align-items:center;gap:calc(.9*var(--u));background:#f6f5f3}
+.who{padding:calc(.6*var(--u)) calc(1.2*var(--u)) calc(.6*var(--u)) calc(.9*var(--u));font-weight:500;line-height:1.35}
+.who svg,.write>svg{flex:none;width:calc(1.5*var(--u));height:calc(1.5*var(--u));fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.who .face{width:calc(2.8*var(--u));height:calc(2.8*var(--u));padding:calc(.6*var(--u));border-radius:50%;background:#000;fill:#fff;stroke:#fff;stroke-width:24}
+.who p{flex:1}
+.who small{display:block;color:#667781;font-weight:400}
+.who .call{margin-left:calc(.5*var(--u))}
+.chat{display:flex;flex-direction:column;align-items:flex-start;gap:calc(.5*var(--u));padding:calc(.9*var(--u)) calc(1.4*var(--u)) calc(1.1*var(--u));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23d8d0c3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 16h14v9H10zM10 16l7 5 7-5M44 10a6 6 0 1 1-3 11l-4 1 1-4a6 6 0 0 1 6-8zM76 12l5 5-5 5M88 12l-5 5M104 14v10M99 19h10M14 50c4-7 13-2 8 5l-7 7-7-7c-4-6 3-11 6-5zM42 46h12v14H42zM45 50h6M45 54h6M72 48l12 5-12 5 2-5zM100 46a7 7 0 1 0 .1 0M100 49v5l3 2M10 88l5-6 5 6v9H10zM38 84h16l-2 9H41zM43 97h.1M50 97h.1M74 82a8 8 0 1 0 .1 0M71 88h.1M77 88h.1M71 92c2 3 5 3 7 0M100 84l2 5 5 .4-4 3.4 1.300 5.200-4.300-2.900-4.400 2.900 1.300-5.200-4-3.400 5.100-.4z'/%3E%3C/svg%3E") 0 0/calc(12*var(--u)) calc(12*var(--u))}
+.day{align-self:center;padding:calc(.2*var(--u)) calc(1*var(--u));border-radius:calc(.7*var(--u));background:#fff;color:#667781}
+.msg{position:relative;max-width:90%;padding:calc(.5*var(--u)) calc(.9*var(--u));border-radius:calc(.8*var(--u));background:#fff;box-shadow:0 1px .5px rgba(11,20,26,.13);text-wrap:pretty}
+.msg.me{margin:0 0 0 auto;background:#d9fdd3}
+/* The first bubble of a turn has a tail. */
+.day+.msg,.me+.msg:not(.me),.msg:not(.me)+.me{border-top-left-radius:0}
+.day+.me,.msg:not(.me)+.me{border-radius:calc(.8*var(--u)) 0 calc(.8*var(--u)) calc(.8*var(--u))}
+.day+.msg::before,.me+.msg:not(.me)::before,.msg:not(.me)+.me::before{content:"";position:absolute;top:0;left:calc(-.6*var(--u));width:calc(.7*var(--u));height:calc(.9*var(--u));background:inherit;clip-path:polygon(0 0,100% 0,100% 100%)}
+.day+.me::before,.msg:not(.me)+.me::before{left:auto;right:calc(-.6*var(--u));clip-path:polygon(0 0,100% 0,0 100%)}
+.bill{width:calc(23*var(--u))}
+.msg .fact,.msg .table{line-height:calc(2.1*var(--u))}
+.msg .table>:not(:nth-child(4n+1)){padding-left:calc(1.1*var(--u))}
+.msg:has(.table){max-width:none}
+.stamp{float:right;margin:calc(.1*var(--u)) 0 calc(-.1*var(--u)) calc(1*var(--u));color:#667781}
+.stamp svg{display:inline-block;width:calc(1.5*var(--u));height:calc(.95*var(--u));margin-left:calc(.3*var(--u));fill:none;stroke:#53bdeb;stroke-width:1.5}
+.write{padding:calc(.6*var(--u)) calc(1*var(--u))}
+.write>span:first-of-type{flex:1;padding:0 calc(1.1*var(--u));border-radius:calc(9*var(--u));background:#fff;color:#667781;line-height:calc(2.7*var(--u));white-space:nowrap;overflow:hidden}
+.send{display:grid;flex:none;place-items:center;width:calc(2.7*var(--u));height:calc(2.7*var(--u));border-radius:50%;background:#1daa61;color:#fff}
+.send svg{width:calc(1.2*var(--u));height:calc(1.2*var(--u));fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* Claude: a black code window. What the team asks, the steps, and the end */
+.term{margin:0 calc(.6*var(--u)) calc(.6*var(--u));padding:calc(1.3*var(--u)) calc(1.4*var(--u)) calc(1.6*var(--u)) calc(1.2*var(--u));border-radius:calc(.8*var(--u));background:#000;color:#f2f2f2}
+.do,.ask,.steps p{display:grid;grid-template-columns:calc(.9*var(--u)) 1fr auto;align-items:baseline;column-gap:calc(.9*var(--u))}
+.do::before,.steps p::before{content:"";width:calc(.85*var(--u));height:calc(.45*var(--u));border:solid var(--ink);border-width:0 0 1px 1px;rotate:-45deg;translate:0 calc(-.3*var(--u))}
+.ask{margin-bottom:calc(1.2*var(--u));text-wrap:pretty}
+.ask i,.do small{color:#9a9a9a}
+.do::before{border-color:var(--go)}
+.do+.do{margin-top:calc(.7*var(--u))}
+.do small{grid-column:2/-1}
+.plus{color:var(--go)}
+.so{margin-top:calc(1.2*var(--u));padding-left:calc(1.8*var(--u));text-wrap:pretty}
+/* Codex: what the team asks, the steps, and the tool */
+.steps p{line-height:calc(2.4*var(--u))}
+.steps p>:last-child{color:var(--soft)}
+.tool{margin-top:calc(1.4*var(--u))}
+.tool .head{display:flex;justify-content:space-between;margin-bottom:calc(.4*var(--u))}
+.tool li{display:grid;grid-template-columns:1fr calc(7*var(--u)) calc(5*var(--u));align-items:center;gap:calc(1.2*var(--u));color:var(--soft);line-height:calc(2.5*var(--u));white-space:nowrap}
+.tool.why li{grid-template-columns:1fr calc(5*var(--u)) calc(7.8*var(--u))}
+.tool li>:last-child{color:var(--ink);text-align:right}
+.tool footer{margin-top:calc(.8*var(--u));text-wrap:pretty}
+.letter p+p{margin-top:calc(.6*var(--u))}
+.site{color:var(--soft)}
+.site .photo{display:grid;place-items:center;height:calc(8*var(--u));margin-bottom:calc(1.2*var(--u));border-radius:calc(.8*var(--u));background:#f1f1f1;color:var(--ink)}
+.site .photo .glyph{width:calc(2.8*var(--u));height:calc(2.8*var(--u));stroke-width:.8}
+.site .big{color:var(--ink)}
+.site .btn{margin-top:calc(1.2*var(--u));color:var(--ink)}
+
+/* The login, and what stands behind it */
+.shop{display:grid}
+/* One goes before the other comes, so their words never mix. */
+.login,.stock{grid-area:1/1;transition:opacity .4s .25s,translate .6s var(--ease) .25s}
+.login{align-self:center;opacity:0;pointer-events:none;translate:0 calc(-1*var(--u));transition:opacity .2s,translate .2s}
+.play:not(.in-shop) .login{opacity:1;translate:none;transition:opacity .4s .25s,translate .6s var(--ease) .25s}
+.play:not(.in-shop) .stock{opacity:0;translate:0 calc(1*var(--u));transition:opacity .2s,translate .2s}
+.field{margin-top:calc(1*var(--u));padding-bottom:calc(.5*var(--u));border-bottom:1px solid var(--rest);color:var(--ink)}
+.field small{display:block;color:var(--soft)}
+.login .btn{margin-top:calc(1.6*var(--u))}
+.stock .btn{margin-top:calc(1*var(--u))}
+.stock .offer{margin-top:calc(1*var(--u))}
+.number{display:flex;gap:calc(.5*var(--u));margin-top:calc(.2*var(--u))}
+.number b{font-weight:500;font-variant-numeric:tabular-nums}
+.sizes{margin-top:calc(.6*var(--u))}
+.sizes li{display:grid;grid-template-columns:calc(2*var(--u)) 1fr calc(2.6*var(--u)) calc(5.8*var(--u));align-items:center;gap:calc(1*var(--u));line-height:calc(2.5*var(--u));font-variant-numeric:tabular-nums}
+.sizes li>:first-child,.sizes li>:last-child{color:var(--soft)}
+.sizes li>:nth-child(3),.sizes li>:last-child{text-align:right;white-space:nowrap}
+
+/* Life in the cards (alive.js). Asleep, a card waits: the bars are empty and the figures are not there yet. */
+.bar,.left,.vs,.segs i,.funnel i{transition:background-size .9s var(--ease) var(--turn,0s)}
+.cols i,.past i{transition:height .8s var(--ease) var(--turn,0s)}
+.split i,.fall i{transition:width .9s var(--ease) var(--turn,0s)}
+.mini{clip-path:inset(-4px -3px -4px -3px);transition:clip-path 1.1s var(--ease) var(--turn,0s)}
+.vs::after{transition:opacity .3s calc(var(--turn,0s) + .5s)}
+.row>:last-child,.list li>:last-child,.fact>:last-child,.fall b,.funnel b{transition:opacity .35s var(--turn,0s)}
+.asleep .bar,.asleep .left,.asleep .vs,.asleep .segs i,.asleep .funnel i{background-size:0 100%;transition:none}
+.asleep .cols i,.asleep .past i{height:0;transition:none}
+.asleep .split i,.asleep .fall i{width:0;transition:none}
+.asleep .mini{clip-path:inset(-4px 100% -4px -3px);transition:none}
+.asleep .vs::after{opacity:0}
+.asleep .row>:last-child,.asleep .list li>:last-child,.asleep .fact>:last-child,.asleep .fall b,.asleep .funnel b{opacity:0;transition:none}
+/* The light in the lines */
+.light{position:absolute;inset:0;pointer-events:none}
+.light canvas{display:block;position:sticky;top:0;width:100%;height:100vh;height:100lvh}
+.fact>*{font-variant-numeric:tabular-nums}
+
+/* The foot: the whole map, small. Click it to go there */
+.dock{box-sizing:content-box;position:absolute;z-index:6;left:50%;bottom:calc(1.4*var(--u));width:min(calc(66*var(--u)),66vw);height:calc(7.6*var(--u));padding:0 calc(1*var(--u));border-radius:calc(1.6*var(--u));background:#111;box-shadow:0 calc(.4*var(--u)) calc(3*var(--u)) rgb(0 0 0/.16);translate:-50%;transition:opacity .3s}
+#mini{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+.dock__name{position:absolute;bottom:calc(100% + .7*var(--u));padding:calc(.3*var(--u)) calc(.9*var(--u));border-radius:calc(.8*var(--u));background:#111;color:#fff;white-space:nowrap;translate:-50%;opacity:0;pointer-events:none;transition:opacity .2s}
+.dock__name.on{opacity:1}
+.end{position:absolute;z-index:5;left:0;right:0;top:22%;text-align:center;opacity:0;pointer-events:none}
+.end p{margin-top:calc(1*var(--u));text-wrap:balance}
+
+#lines{display:none}
+
+/* Phones: a canvas that runs down. Cards have their own widths and sit left or right, and the
+   lines run through the space beside them (layDown in map.js draws them for these places). */
+@media(max-width:899px){
+  :host{--u:clamp(8.8px,2.52vw,11px)}
+  .stage{--big:calc(2.4*var(--u));--text:max(11px,calc(1.08*var(--u)));position:relative;height:auto;overflow:visible;font-size:var(--text)}
+  .dots{inset:0}
+  #wires,.dock{display:none}
+  #lines{display:block;position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:#111;stroke-width:1px;pointer-events:none}
+  #lines .go{stroke:var(--go)}
+  .world{position:relative;height:auto;width:100%;max-width:calc(44*var(--u));margin:0 auto;padding:calc(11*var(--u)) calc(1.6*var(--u)) calc(4*var(--u));display:flex;flex-direction:column;align-items:flex-start;transform:none!important;will-change:auto}
+  .at{position:relative;left:auto;top:auto;width:auto}
+  .node{width:calc(var(--pw)*1%);margin-top:calc(var(--gap)*calc(.1*var(--u)))}
+  .right{align-self:flex-end}
+  .say,.over{z-index:1;align-self:center;text-align:center}
+  .say{margin-top:calc(9*var(--u))}
+  .over{margin-top:calc(var(--gap)*calc(.1*var(--u)))}
+  .intro{width:92%;margin-bottom:calc(7*var(--u))}
+  .intro+.say{margin-top:0}
+  .row{grid-template-columns:1fr calc(4.2*var(--u)) calc(5.6*var(--u));gap:calc(.9*var(--u))}
+  .list li{grid-template-columns:1fr calc(4*var(--u)) calc(var(--room)*1.08);gap:calc(.8*var(--u))}
+  .clean li{display:block;padding:calc(.4*var(--u)) 0;line-height:calc(1.7*var(--u))}
+  .clean s{display:block}
+  .sop{grid-template-columns:1fr}
+  .sop .panel+.panel{padding-left:calc(1.8*var(--u))}
+  .end{position:relative;top:0;opacity:1;margin:0 auto;padding:calc(9*var(--u)) calc(2*var(--u)) calc(12*var(--u))}
+  .end .next{margin-top:calc(4*var(--u))}
+}
+
+/* The way on to the next example */
+.end .next{display:inline-flex;align-items:center;gap:16px;height:52px;margin-top:calc(2.6*var(--u));padding:0 7px 0 22px;border-radius:99px;background:#111;color:#fff;font-size:15px;line-height:1.1;text-align:left;text-decoration:none}
+.end.on .next{pointer-events:auto}
+/* At the end: the title over Telemyr, the button under it. gather.js knows the places */
+@media(min-width:900px){
+  .end{top:0;height:100%}
+  .end h2,.end>p:not(.note){position:relative;top:var(--title);max-width:var(--middle);margin-inline:auto}
+  .end .next{position:absolute;left:50%;top:var(--next);margin:0;translate:-50%}
+  .end .note{position:absolute;left:0;right:0;bottom:22px;margin:0}
+}
+.next small{display:block;margin-bottom:4px;color:rgba(255,255,255,.6);font-size:12px;line-height:1}
+.next i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#111}
+.next svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:translate .4s cubic-bezier(.3,.9,.1,1)}
+.next:hover svg,.next:focus-visible svg{translate:3px 0}
+.end .note{color:#8a8a8a;font-size:12px;margin-top:14px}

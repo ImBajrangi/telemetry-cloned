@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-288 -288 576 576">
+  <!-- The Telemyr logo for a browser tab: thicker lines, so it can be seen at 16 pixels. White on a dark tab. -->
+  <style>path{fill:#000}@media(prefers-color-scheme:dark){path{fill:#fff}}</style>
+  <path d="M-27-288H27V-108H-27ZM-27 108H27V288H-27ZM-288-81H-108V-27H-288ZM108 27H288V81H108Z"/>
+</svg>

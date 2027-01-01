@@ -1,0 +1,67 @@
+/* Case studies section on the landing page */
+.studies{position:relative;z-index:1;padding:max(88px,14svh) 0 0;background:#f7f7f7;color:#0a0a0a}
+.studies>h2{text-transform:uppercase}
+.studies .cases{
+  text-align:left;-webkit-font-smoothing:antialiased;
+  padding:max(40px,7svh) 0 max(120px,16svh);
+  background:radial-gradient(circle,#fff 1.25px,transparent 1.7px) 0 0/20px 20px;
+}
+.cases *{box-sizing:border-box}
+.case__words h3,.case__words p{margin:0;font-weight:400}
+.cases .case{
+  box-sizing:border-box;width:min(1080px,100% - 32px);margin:0 auto;
+  padding:max(76px,9svh) 0 0;scroll-margin-top:84px;
+  font-size:13px;line-height:1.55;letter-spacing:-.01em;
+}
+.case__words{color:#767676}
+.cases .case__words h3{
+  margin:10px 0 16px;color:#0a0a0a;
+  font-size:clamp(27px,3vw,44px);font-weight:700;line-height:1.06;
+  letter-spacing:-.04em;text-wrap:balance;
+}
+.case__words p{max-width:26em;text-wrap:pretty}
+.case__words dl{display:grid;grid-template-columns:5.6em 1fr;gap:2px 10px;margin:20px 0 0}
+.case__words dd{margin:0;color:#0a0a0a}
+
+/* Concentric nested pill: outer radius 26px - padding 7px = inner radius 19px (38px circle) */
+.case__open{
+  display:inline-flex;align-items:center;gap:16px;height:52px;margin-top:28px;
+  padding:7px 7px 7px 22px;border-radius:26px;
+  background:#111;color:#fff;font-size:15px;line-height:1.1;text-decoration:none;
+  transition:background-color 180ms cubic-bezier(0.22,1,0.36,1),opacity 180ms ease;
+}
+.case__open:hover{background:#222}
+.case__open:active{transform:scale(0.98)}
+.case__open[aria-busy="true"]{opacity:.85;pointer-events:none}
+.case__open i{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:19px;
+  background:#fff;color:#111;flex:none;
+}
+.case__open svg{
+  width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;
+  transition:transform 220ms cubic-bezier(0.22,1,0.36,1);
+}
+.case__open:hover svg,.case__open:focus-visible svg{transform:translate3d(2px,0,0)}
+
+.case__photo{
+  display:block;width:82%;height:auto;margin:44px 0 0 auto;
+  border-radius:14px;aspect-ratio:4/5;object-fit:cover;
+  box-shadow:0 24px 60px -36px rgba(10,10,10,.22);
+}
+@supports (corner-shape: squircle){
+  .case__photo{border-radius:20px;corner-shape:squircle}
+}
+
+@media(min-width:800px){
+  .cases .case{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6vw;font-size:clamp(13px,1.05vw,16px)}
+  .case__photo{width:auto;height:min(74svh,46vw,680px);margin:0}
+}
+
+/* Interactive Shadow-DOM map overlay pages */
+.mappage{
+  position:fixed;inset:0;z-index:50;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;background:#f7f7f7;color:#0a0a0a;
+}
+.mappage:focus{outline:none}
+.mappage[hidden]{display:none}
+.at-map{overflow:hidden}

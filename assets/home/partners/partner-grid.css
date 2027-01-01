@@ -1,0 +1,45 @@
+.find{position:relative;z-index:1;padding:max(108px,13svh) 0 0;background:#fff;color:#0a0a0a}
+.partner-grid-list,
+.partner-grid-board{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  width:100%;margin:clamp(2.5rem,5vw,4rem) 0 0;padding:0;list-style:none;
+  background:#e2e2e2;border-block:1px solid #e2e2e2;
+}
+.partner-grid-brand,
+.partner-grid-cell{position:relative;aspect-ratio:1;max-width:100%;overflow:hidden}
+.partner-grid-brand{display:flex;align-items:center;justify-content:center;background:#fff}
+.partner-grid-brand img,
+.partner-grid-face img{
+  display:block;width:auto;height:auto;
+  max-width:max(calc(var(--logo-w,.5) * 38%),calc(var(--logo-w,.5) * 92px));
+  max-height:max(calc(var(--logo-h,.3) * 38%),calc(var(--logo-h,.3) * 92px));
+  user-select:none;-webkit-user-drag:none;
+}
+.partner-grid-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.partner-grid-board{display:none;-webkit-tap-highlight-color:transparent}
+.partner-grid.is-enhanced .partner-grid-board{display:grid}
+.partner-grid.is-enhanced .partner-grid-list{
+  position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.partner-grid-cell{background:#f2f2f2;perspective:900px}
+.partner-grid-card{position:absolute;inset:0;transform-style:preserve-3d;--shade:0}
+.partner-grid-face{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.partner-grid-back{transform:rotateY(180deg)}
+.partner-grid-face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade);pointer-events:none}
+.partner-grid-photo{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;max-width:none;
+  object-fit:cover;opacity:0;transform:scale(1.06);
+  transition:opacity .28s ease,transform .7s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.partner-grid-cell.is-photo .partner-grid-photo{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.partner-grid-photo{transition:none}}
+@media(max-width:600px){
+  .partner-grid-list,
+  .partner-grid-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partner-grid-brand img,
+  .partner-grid-face img{max-width:calc(var(--logo-w,.5) * 38%);max-height:calc(var(--logo-h,.3) * 38%)}
+}

@@ -1,0 +1,34 @@
+.section-list a {display:flex;gap:1em;align-items:baseline;padding:.66em 0;border-top:1px solid #ddd}
+.section-list a span {color:var(--sub)}
+.studio-footer {grid-column:1/-1;border-top:1px solid #ddd;padding-top:1.5em;display:flex;justify-content:space-between;gap:1em}
+.studio-footer address {display:flex;flex-direction:column;font-style:normal}
+.studio-footer ol {margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,auto);gap:.5em 1.4em}
+#studio :is(a,li button):hover {text-decoration:underline}
+@media (max-width: 560px) {
+  .studio-footer {display:grid}
+  .studio-footer ol {grid-template-columns:repeat(3,auto);gap:.8em 1em}
+}
+@media (max-width: 360px) {
+  .studio-footer ol {grid-template-columns:repeat(2,auto)}
+}
+body .cookies {
+  position:fixed;inset:auto 16px 16px auto;z-index:200;
+  width:min(320px,calc(100vw - 32px));padding:20px;background:#fff;color:#111;
+  border:0;border-radius:12px;font:14px/1.4 "Suisse Intl",Helvetica,Arial,sans-serif;
+  transform:none;box-shadow:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;
+}
+body .cookies.is-open {visibility:visible;opacity:1}
+body .cookies__head {display:block;margin:0}
+body .cookies__dots {display:none}
+body .cookies__title {font:600 16px/1.3 "Suisse Intl",Helvetica,Arial,sans-serif;margin:0}
+body .cookies__text {font:inherit;margin:1em 0}
+body .cookies__text a {text-decoration:underline}
+body .cookies__row {display:flex;gap:5px}
+body .cookies__btn {flex:1;padding:10px 14px;border-radius:6px;font:inherit;background:#eaeaea;color:#111}
+body .cookies__btn--yes {background:#151515;color:white}
+@media (max-width:599px) {
+  body .cookies {
+    inset:auto 0 0;width:100%;border-radius:0;
+    padding:20px 16px max(16px,env(safe-area-inset-bottom));
+  }
+}

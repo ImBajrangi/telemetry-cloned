@@ -1,0 +1,18 @@
+/* Shared chart palette tokens approved for Telemyr visuals */
+:root{
+  --inch-worm:#a1e220;--inch-worm-50:#d0f190;
+  --science-blue:#0a50d3;--science-blue-60:#6c96e5;
+  --black:#000;--black-soft:#4a4a4a;
+  --spring-sun:#f6ffe4;--spring-sun-80:#f8ffe9;
+  --manz:#dbee7e;--manz-90:#dff08b;
+
+  --chart:var(--science-blue);
+  --chart-go:var(--inch-worm);
+  --chart-other:var(--black);
+  --chart-before:var(--science-blue-60);
+  --chart-plan:var(--black-soft);
+  --chart-rest:var(--manz);
+  --chart-rest-go:var(--spring-sun);
+  --chart-under:var(--spring-sun);
+  --chart-text:var(--black-soft);
+}

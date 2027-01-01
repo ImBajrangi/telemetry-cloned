@@ -1,0 +1,177 @@
+/* From case-study-maps/capeesh-v2 by source/port_map.py. */
+/* The Capeesh case study map. One rem is ten units, so the whole map scales with the height of the
+   screen (sideways) or with its width (on phones).
+   There are three sizes of text and no others: --big for the first and last title, --title for the
+   titles on the map and the quote, --text for everything else. Weight and grey do the rest. */
+:host{--ink:#0a0a0a;--soft:#767676;--go:var(--inch-worm);--canvas:#f7f7f7;--rest:#e4e4e4;
+  --big:calc(2.6*var(--u));--title:calc(1.4*var(--u));--text:max(10px,calc(1.08*var(--u)));
+  --ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+:host{display:block;--u:clamp(7.8px,calc(100vh/82),12.5px);--u:clamp(7.8px,calc(100svh/82),12.5px);}
+#map{font-size:var(--u);background:var(--canvas)}
+.stage{color:var(--ink);font:400 var(--text)/1.55 var(--font);letter-spacing:-.01em;text-align:left;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0;font-size:inherit;font-weight:400;list-style:none}
+b{font-weight:500}
+em{font-style:normal}
+svg{display:block}
+
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.dots{position:absolute;inset:calc(-2*var(--u)) calc(-2*var(--u));background:radial-gradient(circle,#fff 1.25px,transparent 1.7px) 0 0/calc(1.965*var(--u)) calc(1.965*var(--u));will-change:transform}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.world{position:absolute;left:0;top:0;height:calc(82*var(--u));transform-origin:0 0;will-change:transform}
+.at{position:absolute;left:calc(var(--x)*calc(.1*var(--u)));top:calc(var(--y)*calc(.1*var(--u)));width:calc(var(--w)*calc(.1*var(--u)))}
+
+
+/* Text on the canvas */
+.intro,.end p,.end small,.quote figcaption{color:var(--soft)}
+.intro h1,.end h2{color:var(--ink);font-size:var(--big);font-weight:700;line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.intro h1{margin:calc(1*var(--u)) 0 calc(1.4*var(--u))}
+.intro .text{max-width:calc(32*var(--u));text-wrap:pretty}
+.intro dl{display:grid;grid-template-columns:calc(5.6*var(--u)) 1fr;gap:calc(.2*var(--u)) calc(1*var(--u));margin-top:calc(1.8*var(--u))}
+.intro dd,.intro .hint{color:var(--ink)}
+.intro .hint{display:flex;align-items:center;gap:calc(.8*var(--u));margin-top:calc(2.4*var(--u))}
+.hint svg{width:calc(1.1*var(--u));height:calc(1.1*var(--u));fill:none;stroke:currentColor;stroke-width:1.2}
+.say,.over,.quote blockquote{font-size:var(--title);font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.say,.over{white-space:nowrap}
+.quote blockquote{line-height:1.3;text-wrap:pretty}
+.quote figcaption{margin-top:calc(1.4*var(--u))}
+
+/* Cards: white, one level, no boxes inside */
+.node{border-radius:calc(1.2*var(--u));background:#fff;box-shadow:0 calc(.1*var(--u)) calc(.3*var(--u)) rgba(0,0,0,.05);z-index:1}
+.node>h3{display:flex;align-items:center;gap:calc(.8*var(--u));height:calc(3.6*var(--u));padding:0 calc(1.8*var(--u));font-weight:500}
+.glyph{flex:none;width:calc(1.15*var(--u));height:calc(1.15*var(--u));fill:none;stroke:currentColor;stroke-width:1.4;overflow:visible}
+.glyph.solid{width:calc(1.2*var(--u));height:calc(1.2*var(--u));fill:currentColor;stroke-width:24}
+.more{display:none}
+.panel{padding:calc(.2*var(--u)) calc(1.8*var(--u)) calc(1.8*var(--u))}
+.fact{display:flex;justify-content:space-between;gap:calc(1*var(--u));color:var(--soft);line-height:calc(2.5*var(--u));white-space:nowrap}
+.fact b{color:var(--ink);font-weight:400}
+.photo{display:block;flex:none;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:calc(.5*var(--u));object-fit:cover}
+.word{display:flex;align-items:center;gap:calc(1.1*var(--u));padding:calc(1.4*var(--u)) calc(1.8*var(--u))}
+.hero{display:flex;align-items:center;gap:calc(1.4*var(--u));padding:calc(1.3*var(--u)) calc(1.8*var(--u));color:var(--soft)}
+.hero .photo{width:calc(4.6*var(--u));height:calc(4.6*var(--u))}
+.hero b{color:var(--ink)}
+.pic{overflow:hidden;aspect-ratio:4/5;box-shadow:none}
+.pic.square{aspect-ratio:1}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.art{display:block;height:auto}
+
+/* Wire ends */
+.port{position:absolute;z-index:4;width:calc(.7*var(--u));height:calc(.7*var(--u));margin:calc(-.35*var(--u)) 0 0 calc(-.35*var(--u));border:1px solid #111;border-radius:50%;background:#fff}
+.port.go{border-color:var(--go)}
+.pillow{position:absolute;z-index:4;translate:-50% -50%;padding:0 calc(.8*var(--u));background:var(--canvas);color:var(--soft);line-height:calc(2*var(--u));white-space:nowrap}
+
+/* The middle: Telemyr itself, always black with white text */
+.node[data-node=tel]{background:#000;color:#fff}
+[data-node=tel] .fact{color:#a6a6a6}
+[data-node=tel] .fact>:last-child,[data-node=tel] .fact b{color:#fff}
+.core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));height:calc(17*var(--u));margin:0 calc(.6*var(--u)) calc(.8*var(--u));border-radius:calc(.8*var(--u));background:#000;color:#fff}
+.core .mark{width:calc(4*var(--u));height:calc(4*var(--u));fill:currentColor;overflow:visible}
+
+/* Thin lines for amounts and stages */
+.bar,.segs i{display:block;height:2px;background:linear-gradient(var(--chart) 0 0) 0/var(--v,100%) 100% no-repeat var(--chart-rest)}
+.sizes li{display:grid;grid-template-columns:calc(2*var(--u)) 1fr calc(3*var(--u));align-items:center;gap:calc(1.2*var(--u));line-height:calc(2.5*var(--u))}
+.sizes li>:first-child{color:var(--soft)}
+.sizes b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.stages,.segs{display:grid;grid-template-columns:var(--cols);gap:calc(.3*var(--u))}
+.stages{color:var(--soft);white-space:nowrap}
+.job{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:calc(.8*var(--u));margin-top:calc(1*var(--u));color:var(--soft);white-space:nowrap}
+.job>:first-child,.job>:nth-child(3){color:var(--ink)}
+.job>:nth-child(2){flex:1}
+.segs{flex:0 0 100%;margin-top:calc(.5*var(--u))}
+
+/* The windows */
+.reads{display:flex;flex-wrap:wrap;gap:0 calc(.4*var(--u));padding:0 calc(1.8*var(--u)) calc(1.4*var(--u));color:var(--soft)}
+.reads b{font-weight:400}
+.reads span{transition:color .3s}
+.reads span:not(:last-child)::after{content:","}
+.play .reads span{color:#b5b5b5}.play .reads span.got{color:var(--soft)}
+.play [data-s]{opacity:0;transform:translateY(calc(.6*var(--u)))}
+.play [data-s].on{opacity:1;transform:none;transition:opacity .45s,transform .6s var(--ease)}
+.play .w{opacity:0}.play .w.on{opacity:1;transition:opacity .2s}
+.after{display:revert}.before{display:none}
+.play:not(.done) .after{display:none}.play:not(.done) .before{display:revert}
+.btn{display:inline-block;margin-top:calc(1.2*var(--u));padding:0 calc(1.1*var(--u));border-radius:calc(9*var(--u));background:#f1f1f1;line-height:calc(2.3*var(--u));white-space:nowrap;transition:scale .15s,background-color .3s}
+.ok{background:var(--inch-worm-50)}
+.play:not(.done) .ok{background:#f1f1f1}
+.press{scale:.95}
+.cursor{position:absolute;z-index:8;left:0;top:0;width:calc(1.9*var(--u));height:calc(1.9*var(--u));opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .3s,scale .15s;filter:drop-shadow(0 calc(.1*var(--u)) calc(.2*var(--u)) rgba(0,0,0,.25))}
+.cursor.on{opacity:1}.cursor.tap{scale:.85}
+.cursor path{fill:#111;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.style{display:flex;align-items:center;gap:calc(1*var(--u));line-height:1.45}
+.talk{text-wrap:pretty}
+
+/* The checkout: three markets, one after the other */
+.style{color:var(--soft)}
+.style b{color:var(--ink)}
+.next{margin-top:calc(.8*var(--u))}
+.tabs{display:flex;gap:calc(1.6*var(--u));margin-bottom:calc(1.2*var(--u));color:var(--soft)}
+.tabs .m3,.play:not(.in-shop).second .tabs .m2,.play:not(.in-shop,.second) .tabs .m1{color:var(--ink);font-weight:500}
+.play:not(.in-shop) .tabs .m3{color:inherit;font-weight:400}
+:is(.fact,.btn) :is(.m1,.m2){display:none}
+.play:not(.in-shop) :is(.fact,.btn) .m3{display:none}
+.play.second:not(.in-shop) :is(.fact,.btn) .m2,.play:not(.in-shop,.second) :is(.fact,.btn) .m1{display:inline}
+
+/* The warehouse: the stock was split, now it is in one place */
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.4*var(--u))}
+.split i{display:block;height:2px;background:var(--chart-before)}
+[data-node=stock] .talk{margin:calc(.8*var(--u)) 0 calc(.4*var(--u))}
+
+/* The delivery, stage by stage */
+.way{margin:calc(1.6*var(--u)) 0 calc(1.4*var(--u))}
+.way .segs{margin-top:calc(.4*var(--u))}
+.way .segs span{height:2px;background:var(--chart-rest)}
+.play .segs [data-s]{transform:scaleX(0);transform-origin:0 0}
+.play .segs [data-s].on{transform:none}
+.way .segs+.stages{margin-top:calc(.4*var(--u))}
+
+/* The results: the new bar grows out of the old one */
+[data-node=growth] .panel>p:not(:first-child){margin-top:calc(1*var(--u))}
+.grow{transition:background-size 1.2s var(--ease)}
+.play:not(.in-shop) .grow{background-size:var(--was) 100%}
+.grow+b{transition:opacity .5s .5s}
+.play:not(.in-shop) .grow+b{opacity:0}
+.sums li{grid-template-columns:calc(8.6*var(--u)) 1fr calc(6.2*var(--u));white-space:nowrap}
+
+/* The foot: the whole map, small. Click it to go there */
+.dock{box-sizing:content-box;position:absolute;z-index:6;left:50%;bottom:calc(1.4*var(--u));width:min(calc(66*var(--u)),66vw);height:calc(7.6*var(--u));padding:0 calc(1*var(--u));border-radius:calc(1.6*var(--u));background:#111;box-shadow:0 calc(.4*var(--u)) calc(3*var(--u)) rgb(0 0 0/.16);translate:-50%;transition:opacity .3s}
+#mini{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+.dock__name{position:absolute;bottom:calc(100% + .7*var(--u));padding:calc(.3*var(--u)) calc(.9*var(--u));border-radius:calc(.8*var(--u));background:#111;color:#fff;white-space:nowrap;translate:-50%;opacity:0;pointer-events:none;transition:opacity .2s}
+.dock__name.on{opacity:1}
+.end{position:absolute;z-index:5;left:0;right:0;top:22%;text-align:center;opacity:0;pointer-events:none}
+.end p{margin-top:calc(1*var(--u));text-wrap:balance}
+
+#lines{display:none}
+
+/* Phones: a canvas that runs down. Cards have their own widths and sit left or right, and the
+   lines run through the space beside them (layDown in map.js draws them for these places). */
+@media(max-width:899px){
+  :host{--big:calc(2.4*var(--u));--text:max(11px,calc(1.08*var(--u)))}
+  :host{--u:clamp(8.8px,2.52vw,11px)}
+  .stage{position:relative;height:auto;overflow:visible}
+  .dots{inset:0}
+  #wires,.dock{display:none}
+  #lines{display:block;position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:#111;stroke-width:1px;pointer-events:none}
+  #lines .go{stroke:var(--go)}
+  .world{position:relative;height:auto;width:100%;max-width:calc(44*var(--u));margin:0 auto;padding:calc(11*var(--u)) calc(1.6*var(--u)) calc(4*var(--u));display:flex;flex-direction:column;align-items:flex-start;transform:none!important;will-change:auto}
+  .at{position:relative;left:auto;top:auto;width:auto}
+  .node,.art,.quote{width:calc(var(--pw)*1%);margin-top:calc(var(--gap)*calc(.1*var(--u)))}
+  .right{align-self:flex-end}
+  .mid,.art,.say,.over{align-self:center}
+  .say,.over{z-index:1;text-align:center}
+  .say{margin-top:calc(9*var(--u))}
+  .over{margin-top:calc(var(--gap)*calc(.1*var(--u)))}
+  .intro{width:92%;margin-bottom:calc(4*var(--u))}
+  .end{position:relative;top:0;opacity:1;margin:0 auto;padding:calc(9*var(--u)) calc(2*var(--u)) calc(12*var(--u))}
+  .end .next{margin-top:calc(4*var(--u))}
+}
+
+/* The way on to the next case study */
+.end .next{display:inline-flex;align-items:center;gap:16px;height:52px;margin-top:calc(2.6*var(--u));padding:0 7px 0 22px;border-radius:99px;background:#111;color:#fff;font-size:15px;line-height:1.1;text-align:left;text-decoration:none}
+.end.on .next{pointer-events:auto}
+@media(min-width:900px){.end .next{position:absolute;left:50%;top:62vh;top:62svh;margin:0;translate:-50%}}
+.next small{display:block;margin-bottom:4px;color:rgba(255,255,255,.6);font-size:12px;line-height:1}
+.next i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#111}
+.next svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:translate .4s cubic-bezier(.3,.9,.1,1)}
+.next:hover svg,.next:focus-visible svg{translate:3px 0}
+.end .note{color:#8a8a8a;font-size:12px;margin-top:14px}
+
